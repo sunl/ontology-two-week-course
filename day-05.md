@@ -216,8 +216,21 @@ python run_query.py queries/q1-orders.rq shop.ttl shop-data.ttl
 在 `queries/` 下新建 `my-1.rq`、`my-2.rq`、`my-3.rq`。每个文件第一行用注释写明它回答什么问题。要求：
 
 - 一个用到 `FILTER`。例如：单价低于 100 元的商品。
-- 一个用到 `OPTIONAL`。例如：所有订单和它的付款方式，没付款的也列出来。
+- 一个用到 `OPTIONAL`。例如：所有订单和它的付款编号，没有付款记录的订单也列出来。
 - 一个把两个类连起来（共用变量）。例如：每个订单里有哪些商品，列出订单编号和商品名称。
+
+这三个例子用的是参考本体里的属性。你的本体里没有对应的属性时，有两个办法：换成你已有的属性，问一个类似的问题；或者先把缺的属性补进 `terms.md`、`shop.ttl` 和 `shop-data.ttl`，再写查询。
+
+`OPTIONAL` 那个例子要注意方向。`shop:paysFor` 是从付款指向订单的，订单身上没有指向付款的属性。所以"订单的付款"要写成 `?payment shop:paysFor ?order`，并且和取付款编号的那一行放进同一个 `OPTIONAL { }`：
+
+```sparql
+OPTIONAL {
+  ?payment shop:paysFor ?order ;
+           shop:paymentId ?paymentId .
+}
+```
+
+数据里一笔付款都没有时，这一列会全部留空。想看到"有的订单有、有的没有"的对比，就在 `shop-data.ttl` 里加一笔付款。
 
 每个都跑通，把输出存下来：
 
