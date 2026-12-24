@@ -1,0 +1,245 @@
+# 收尾项目参考答案：小网店本体，按 AWS Context 的 Prepare 清单整理过。
+# 一个文件、自己的命名空间、没有 owl:imports、没有实例数据。
+@prefix shop: <https://example.org/shop#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/shop> a owl:Ontology ;
+    rdfs:label "Small online store ontology" ;
+    rdfs:comment "Business concepts of a small online store: customers, orders, products, payments, shipments, returns and the return policy." ;
+    owl:versionInfo "1.0" .
+
+# ================= Classes =================
+shop:Customer a owl:Class ;
+    rdfs:label "Customer"@en , "客户"@zh ;
+    skos:altLabel "buyer"@en , "shopper"@en , "顾客"@zh , "买家"@zh ;
+    rdfs:comment "A person who has registered an account with the store and can place orders. Also called buyer or shopper (客户、买家)." .
+
+shop:Buyer a owl:Class ;
+    owl:equivalentClass shop:Customer ;
+    rdfs:label "Buyer"@en , "买家"@zh ;
+    rdfs:comment "Another name for Customer that support agents use in chats. It means exactly the same thing as Customer." .
+
+shop:Order a owl:Class ;
+    rdfs:label "Order"@en , "订单"@zh ;
+    skos:altLabel "purchase"@en ;
+    rdfs:comment "One purchase placed by one customer, containing one or more products. Also called a purchase (订单)." ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty shop:placedBy ;
+        owl:someValuesFrom shop:Customer
+    ] .
+
+shop:PendingOrder a owl:Class ;
+    rdfs:subClassOf shop:Order ;
+    rdfs:label "Pending order"@en , "待处理订单"@zh ;
+    skos:altLabel "open order"@en , "unfinished order"@en , "未完成订单"@zh ;
+    rdfs:comment "An order whose status is pending: the customer has submitted it and the store has not finished processing it. Also called open order (待处理订单)." ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            shop:Order
+            [ a owl:Restriction ; owl:onProperty shop:status ; owl:hasValue "pending" ]
+        )
+    ] .
+
+shop:HighValueOrder a owl:Class ;
+    rdfs:subClassOf shop:Order ;
+    rdfs:label "High-value order"@en , "大额订单"@zh ;
+    skos:altLabel "big order"@en , "large order"@en , "大单"@zh ;
+    rdfs:comment "An order whose total amount is 1000 or more. Also called big order or large order (大额订单、大单)." .
+
+shop:Product a owl:Class ;
+    rdfs:label "Product"@en , "商品"@zh ;
+    skos:altLabel "item"@en ;
+    rdfs:comment "Something the store lists for sale. A product is either a physical product or a digital product. Also called item (商品)." .
+
+shop:PhysicalProduct a owl:Class ;
+    rdfs:subClassOf shop:Product ;
+    owl:disjointWith shop:DigitalProduct ;
+    rdfs:label "Physical product"@en , "实体商品"@zh ;
+    rdfs:comment "A product that is packed and shipped to the customer, such as a keyboard (实体商品)." .
+
+shop:DigitalProduct a owl:Class ;
+    rdfs:subClassOf shop:Product ;
+    rdfs:label "Digital product"@en , "数字商品"@zh ;
+    rdfs:comment "A product that is delivered online and needs no shipment, such as an e-book or an online course (数字商品)." .
+
+shop:Payment a owl:Class ;
+    rdfs:label "Payment"@en , "付款"@zh ;
+    rdfs:comment "An amount of money that a customer paid for one order (付款)." .
+
+shop:Shipment a owl:Class ;
+    rdfs:label "Shipment"@en , "发货"@zh ;
+    skos:altLabel "delivery"@en ;
+    rdfs:comment "One handover of an order's physical products to a carrier for delivery (发货)." .
+
+shop:ReturnRequest a owl:Class ;
+    rdfs:label "Return request"@en , "退货申请"@zh ;
+    skos:altLabel "return"@en , "RMA"@en , "退货单"@zh ;
+    rdfs:comment "A customer's request to send back one product from one order. Also called return or RMA (退货申请)." .
+
+shop:ReturnPolicy a owl:Class ;
+    rdfs:label "Return policy"@en , "退货政策"@zh ;
+    skos:altLabel "refund policy"@en ;
+    rdfs:comment "A store rule that says within how many days after delivery a kind of product can be returned (退货政策)." .
+
+# ================= Properties: Customer =================
+shop:customerId a owl:DatatypeProperty ;
+    rdfs:domain shop:Customer ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of a customer, for example C001." .
+
+shop:customerName a owl:DatatypeProperty ;
+    rdfs:domain shop:Customer ; rdfs:range xsd:string ;
+    rdfs:comment "The name the customer registered with." .
+
+shop:email a owl:DatatypeProperty ;
+    rdfs:domain shop:Customer ; rdfs:range xsd:string ;
+    rdfs:comment "The customer's contact email address. It can be missing." .
+
+# ================= Properties: Product =================
+shop:productId a owl:DatatypeProperty ;
+    rdfs:domain shop:Product ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of a product, for example P100. Also called SKU." .
+
+shop:productName a owl:DatatypeProperty ;
+    rdfs:domain shop:Product ; rdfs:range xsd:string ;
+    rdfs:comment "The product name shown on the store page." .
+
+shop:price a owl:DatatypeProperty ;
+    rdfs:domain shop:Product ; rdfs:range xsd:decimal ;
+    rdfs:comment "The current unit price of the product." .
+
+shop:coveredBy a owl:ObjectProperty ;
+    rdfs:domain shop:Product ; rdfs:range shop:ReturnPolicy ;
+    rdfs:comment "The return policy that applies to this product." .
+
+# ================= Properties: Order =================
+shop:orderId a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of an order, for example O9001." .
+
+shop:placedBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain shop:Order ; rdfs:range shop:Customer ;
+    rdfs:comment "The customer who placed this order. An order has exactly one customer." .
+
+shop:contains a owl:ObjectProperty ;
+    rdfs:domain shop:Order ; rdfs:range shop:Product ;
+    rdfs:comment "A product that is part of this order." .
+
+shop:status a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:string ;
+    rdfs:comment "The current state of the order: pending, paid, shipped, delivered or cancelled." .
+
+shop:orderDate a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:dateTime ;
+    rdfs:comment "The date and time at which the customer submitted the order." .
+
+shop:total a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:decimal ;
+    rdfs:comment "The total amount of the order: the sum of all products in it. Also called order value or order amount." .
+
+# ================= Properties: Payment =================
+shop:paymentId a owl:DatatypeProperty ;
+    rdfs:domain shop:Payment ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of a payment." .
+
+shop:paysFor a owl:ObjectProperty ;
+    rdfs:domain shop:Payment ; rdfs:range shop:Order ;
+    rdfs:comment "The order that this payment pays for." .
+
+shop:amount a owl:DatatypeProperty ;
+    rdfs:domain shop:Payment ; rdfs:range xsd:decimal ;
+    rdfs:comment "The amount of money paid in this payment." .
+
+shop:method a owl:DatatypeProperty ;
+    rdfs:domain shop:Payment ; rdfs:range xsd:string ;
+    rdfs:comment "How the payment was made: card or wallet." .
+
+# ================= Properties: Shipment =================
+shop:shipmentId a owl:DatatypeProperty ;
+    rdfs:domain shop:Shipment ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of a shipment." .
+
+shop:ships a owl:ObjectProperty ;
+    rdfs:domain shop:Shipment ; rdfs:range shop:Order ;
+    rdfs:comment "The order that this shipment delivers." .
+
+shop:carrier a owl:DatatypeProperty ;
+    rdfs:domain shop:Shipment ; rdfs:range xsd:string ;
+    rdfs:comment "The name of the delivery company that carries the shipment." .
+
+# ================= Properties: ReturnRequest =================
+shop:returnId a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of a return request." .
+
+shop:returnsOrder a owl:ObjectProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range shop:Order ;
+    rdfs:comment "The order that the returned product came from." .
+
+shop:returnedProduct a owl:ObjectProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range shop:Product ;
+    rdfs:comment "The product that the customer wants to send back." .
+
+shop:reason a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range xsd:string ;
+    rdfs:comment "The reason the customer gave for the return." .
+
+# ================= Properties: ReturnPolicy =================
+shop:policyId a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnPolicy ; rdfs:range xsd:string ;
+    rdfs:comment "The unique identifier of a return policy." .
+
+shop:returnWindowDays a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnPolicy ; rdfs:range xsd:integer ;
+    rdfs:comment "The number of days after delivery within which the product can be returned. 0 means it cannot be returned." .
+
+# ================= Business rules (SHACL), each on its class =================
+shop:OrderShape a sh:NodeShape ;
+    sh:targetClass shop:Order ;
+    rdfs:comment "An order has exactly one customer, exactly one status from a fixed list, and a total that is not negative." ;
+    sh:property [
+        sh:path shop:placedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class shop:Customer ;
+        sh:message "An order must have exactly one customer." ;
+    ] ;
+    sh:property [
+        sh:path shop:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "pending" "paid" "shipped" "delivered" "cancelled" ) ;
+        sh:message "Order status must be pending, paid, shipped, delivered or cancelled." ;
+    ] ;
+    sh:property [
+        sh:path shop:total ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "Order total must be a decimal that is 0 or more." ;
+    ] .
+
+shop:HighValueOrderShape a sh:NodeShape ;
+    sh:targetClass shop:HighValueOrder ;
+    rdfs:comment "A high-value order has a total of 1000 or more." ;
+    sh:property [
+        sh:path shop:total ;
+        sh:minInclusive 1000 ;
+        sh:message "A high-value order must have a total of 1000 or more." ;
+    ] .
+
+shop:ReturnRequestShape a sh:NodeShape ;
+    sh:targetClass shop:ReturnRequest ;
+    rdfs:comment "Only physical products can be returned, and each return request covers exactly one product." ;
+    sh:property [
+        sh:path shop:returnedProduct ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class shop:PhysicalProduct ;
+        sh:message "Only physical products can be returned." ;
+    ] .

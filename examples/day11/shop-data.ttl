@@ -1,0 +1,70 @@
+# 第 11 天：扩充后的实例数据（36 个实例）
+@prefix shop: <https://example.org/shop#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- 客户（6）----
+shop:c001 a shop:Customer ; shop:customerId "C001" ; shop:customerName "林小雨" ; shop:email "lin@example.com" .
+shop:c002 a shop:Customer ; shop:customerId "C002" ; shop:customerName "周明" .
+shop:c003 a shop:Customer ; shop:customerId "C003" ; shop:customerName "陈静" ; shop:email "chen@example.com" .
+shop:c004 a shop:Customer ; shop:customerId "C004" ; shop:customerName "王磊" ; shop:email "wang@example.com" .
+shop:c005 a shop:Customer ; shop:customerId "C005" ; shop:customerName "赵敏" .
+shop:c006 a shop:Customer ; shop:customerId "C006" ; shop:customerName "孙浩" ; shop:email "sun@example.com" .
+
+# ---- 退货政策（2）----
+shop:policy30   a shop:ReturnPolicy ; shop:policyId "RP-30" ; shop:returnWindowDays 30 .
+shop:policyNone a shop:ReturnPolicy ; shop:policyId "RP-0"  ; shop:returnWindowDays 0 .
+
+# ---- 商品（5）----
+shop:p100 a shop:PhysicalProduct ; shop:productId "P100" ; shop:productName "机械键盘" ;
+    shop:price 399.00 ; shop:coveredBy shop:policy30 .
+shop:p200 a shop:DigitalProduct ; shop:productId "P200" ; shop:productName "电子书《图数据库入门》" ;
+    shop:price 59.00 ; shop:coveredBy shop:policyNone .
+shop:p300 a shop:PhysicalProduct ; shop:productId "P300" ; shop:productName "27 寸显示器" ;
+    shop:price 1299.00 ; shop:coveredBy shop:policy30 .
+shop:p400 a shop:PhysicalProduct ; shop:productId "P400" ; shop:productName "鼠标垫" ;
+    shop:price 89.00 ; shop:coveredBy shop:policy30 .
+shop:p500 a shop:DigitalProduct ; shop:productId "P500" ; shop:productName "在线课程《SPARQL 实战》" ;
+    shop:price 199.00 ; shop:coveredBy shop:policyNone .
+
+# ---- 订单（10）----
+shop:o9001 a shop:Order ; shop:orderId "O9001" ; shop:placedBy shop:c001 ; shop:contains shop:p100 , shop:p200 ;
+    shop:status "pending" ; shop:orderDate "2026-11-03T09:30:00"^^xsd:dateTime ; shop:total 458.00 .
+shop:o9002 a shop:Order ; shop:orderId "O9002" ; shop:placedBy shop:c002 ; shop:contains shop:p100 ;
+    shop:status "delivered" ; shop:orderDate "2026-11-05T09:30:00"^^xsd:dateTime ; shop:total 399.00 .
+shop:o9003 a shop:Order , shop:HighValueOrder ; shop:orderId "O9003" ; shop:placedBy shop:c001 ; shop:contains shop:p300 ;
+    shop:status "pending" ; shop:orderDate "2026-11-08T09:30:00"^^xsd:dateTime ; shop:total 1299.00 .
+shop:o9004 a shop:Order ; shop:orderId "O9004" ; shop:placedBy shop:c004 ; shop:contains shop:p400 ;
+    shop:status "shipped" ; shop:orderDate "2026-11-10T09:30:00"^^xsd:dateTime ; shop:total 89.00 .
+shop:o9005 a shop:Order ; shop:orderId "O9005" ; shop:placedBy shop:c004 ; shop:contains shop:p200 , shop:p500 ;
+    shop:status "paid" ; shop:orderDate "2026-11-12T09:30:00"^^xsd:dateTime ; shop:total 258.00 .
+shop:o9006 a shop:Order , shop:HighValueOrder ; shop:orderId "O9006" ; shop:placedBy shop:c005 ; shop:contains shop:p300 , shop:p100 ;
+    shop:status "delivered" ; shop:orderDate "2026-11-15T09:30:00"^^xsd:dateTime ; shop:total 1698.00 .
+shop:o9007 a shop:Order ; shop:orderId "O9007" ; shop:placedBy shop:c001 ; shop:contains shop:p500 ;
+    shop:status "cancelled" ; shop:orderDate "2026-11-18T09:30:00"^^xsd:dateTime ; shop:total 199.00 .
+shop:o9008 a shop:Order ; shop:orderId "O9008" ; shop:placedBy shop:c002 ; shop:contains shop:p400 ;
+    shop:status "pending" ; shop:orderDate "2026-11-20T09:30:00"^^xsd:dateTime ; shop:total 89.00 .
+shop:o9009 a shop:Order , shop:HighValueOrder ; shop:orderId "O9009" ; shop:placedBy shop:c005 ; shop:contains shop:p300 ;
+    shop:status "shipped" ; shop:orderDate "2026-11-22T09:30:00"^^xsd:dateTime ; shop:total 1299.00 .
+shop:o9010 a shop:Order ; shop:orderId "O9010" ; shop:placedBy shop:c001 ; shop:contains shop:p100 , shop:p400 ;
+    shop:status "delivered" ; shop:orderDate "2026-11-25T09:30:00"^^xsd:dateTime ; shop:total 488.00 .
+
+# ---- 付款（6）----
+shop:pay1 a shop:Payment ; shop:paymentId "PAY-1" ; shop:paysFor shop:o9002 ; shop:amount 399.00  ; shop:method "card" .
+shop:pay2 a shop:Payment ; shop:paymentId "PAY-2" ; shop:paysFor shop:o9004 ; shop:amount 89.00   ; shop:method "wallet" .
+shop:pay3 a shop:Payment ; shop:paymentId "PAY-3" ; shop:paysFor shop:o9005 ; shop:amount 258.00  ; shop:method "card" .
+shop:pay4 a shop:Payment ; shop:paymentId "PAY-4" ; shop:paysFor shop:o9006 ; shop:amount 1698.00 ; shop:method "card" .
+shop:pay5 a shop:Payment ; shop:paymentId "PAY-5" ; shop:paysFor shop:o9009 ; shop:amount 1299.00 ; shop:method "wallet" .
+shop:pay6 a shop:Payment ; shop:paymentId "PAY-6" ; shop:paysFor shop:o9010 ; shop:amount 488.00  ; shop:method "card" .
+
+# ---- 发货（5）----
+shop:s1 a shop:Shipment ; shop:shipmentId "S-1" ; shop:ships shop:o9002 ; shop:carrier "顺丰" .
+shop:s2 a shop:Shipment ; shop:shipmentId "S-2" ; shop:ships shop:o9004 ; shop:carrier "中通" .
+shop:s3 a shop:Shipment ; shop:shipmentId "S-3" ; shop:ships shop:o9006 ; shop:carrier "顺丰" .
+shop:s4 a shop:Shipment ; shop:shipmentId "S-4" ; shop:ships shop:o9009 ; shop:carrier "京东物流" .
+shop:s5 a shop:Shipment ; shop:shipmentId "S-5" ; shop:ships shop:o9010 ; shop:carrier "中通" .
+
+# ---- 退货申请（2）----
+shop:r1 a shop:ReturnRequest ; shop:returnId "R-1" ; shop:returnsOrder shop:o9002 ; shop:returnedProduct shop:p100 ;
+    shop:reason "按键失灵" .
+shop:r2 a shop:ReturnRequest ; shop:returnId "R-2" ; shop:returnsOrder shop:o9006 ; shop:returnedProduct shop:p300 ;
+    shop:reason "屏幕有坏点" .

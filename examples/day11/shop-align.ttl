@@ -1,0 +1,9 @@
+# 第 11 天：对齐文件，把小网店的类挂到 schema.org 的类下面。
+# 单独放一个文件，这样 shop.ttl 本身不依赖外部词汇。
+@prefix shop:   <https://example.org/shop#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+
+shop:Customer rdfs:subClassOf schema:Person .
+shop:Product  rdfs:subClassOf schema:Product .
+shop:Order    rdfs:subClassOf schema:Order .

@@ -1,0 +1,13 @@
+# 能力问题 5：每件商品是实体商品还是数字商品？
+# rdfs:subClassOf+ 的意思是：沿 subClassOf 走 1 步或多步，所以只留下 Product 的各级子类
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?productName ?kind
+WHERE {
+  ?product a ?kind ;
+           shop:productName ?productName .
+  ?kind rdfs:subClassOf+ shop:Product .
+}
+ORDER BY ?productName

@@ -1,0 +1,89 @@
+# 第 4 天：实例数据（从第 3 天的文件改名、补充而来）
+@prefix shop: <https://example.org/shop#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- 客户 ----
+shop:c001 a shop:Customer ;
+    shop:customerId "C001" ;
+    shop:customerName "林小雨" ;
+    shop:email "lin@example.com" .
+
+shop:c002 a shop:Customer ;
+    shop:customerId "C002" ;
+    shop:customerName "周明" .
+
+shop:c003 a shop:Customer ;
+    shop:customerId "C003" ;
+    shop:customerName "陈静" ;
+    shop:email "chen@example.com" .
+
+# ---- 退货政策 ----
+shop:policy30 a shop:ReturnPolicy ;
+    shop:policyId "RP-30" ;
+    shop:returnWindowDays 30 .
+
+shop:policyNone a shop:ReturnPolicy ;
+    shop:policyId "RP-0" ;
+    shop:returnWindowDays 0 .
+
+# ---- 商品 ----
+shop:p100 a shop:PhysicalProduct ;
+    shop:productId "P100" ;
+    shop:productName "机械键盘" ;
+    shop:price 399.00 ;
+    shop:coveredBy shop:policy30 .
+
+shop:p200 a shop:DigitalProduct ;
+    shop:productId "P200" ;
+    shop:productName "电子书《图数据库入门》" ;
+    shop:price 59.00 ;
+    shop:coveredBy shop:policyNone .
+
+shop:p300 a shop:PhysicalProduct ;
+    shop:productId "P300" ;
+    shop:productName "27 寸显示器" ;
+    shop:price 1299.00 ;
+    shop:coveredBy shop:policy30 .
+
+# ---- 订单 ----
+shop:o9001 a shop:Order ;
+    shop:orderId "O9001" ;
+    shop:placedBy shop:c001 ;
+    shop:contains shop:p100 , shop:p200 ;
+    shop:status "pending" ;
+    shop:orderDate "2026-11-03T09:30:00"^^xsd:dateTime ;
+    shop:total 458.00 .
+
+shop:o9002 a shop:Order ;
+    shop:orderId "O9002" ;
+    shop:placedBy shop:c002 ;
+    shop:contains shop:p100 ;
+    shop:status "delivered" ;
+    shop:orderDate "2026-11-05T09:30:00"^^xsd:dateTime ;
+    shop:total 399.00 .
+
+shop:o9003 a shop:Order ;
+    shop:orderId "O9003" ;
+    shop:placedBy shop:c001 ;
+    shop:contains shop:p300 ;
+    shop:status "pending" ;
+    shop:orderDate "2026-11-08T09:30:00"^^xsd:dateTime ;
+    shop:total 1299.00 .
+
+# ---- 付款、发货、退货 ----
+shop:pay1 a shop:Payment ;
+    shop:paymentId "PAY-1" ;
+    shop:paysFor shop:o9002 ;
+    shop:amount 399.00 ;
+    shop:method "card" .
+
+shop:s1 a shop:Shipment ;
+    shop:shipmentId "S-1" ;
+    shop:ships shop:o9002 ;
+    shop:carrier "顺丰" .
+
+shop:r1 a shop:ReturnRequest ;
+    shop:returnId "R-1" ;
+    shop:returnsOrder shop:o9002 ;
+    shop:returnedProduct shop:p100 ;
+    shop:reason "按键失灵" .

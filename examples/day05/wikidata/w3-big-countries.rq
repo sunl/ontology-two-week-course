@@ -1,0 +1,10 @@
+# Wikidata 练习 3（选做）：人口超过 1 亿的国家，按人口从多到少
+# wdt:P1082 = population（人口）
+SELECT ?countryLabel ?population
+WHERE {
+  ?country wdt:P31 wd:Q6256 ;
+           wdt:P1082 ?population .
+  FILTER (?population > 100000000)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "zh,en" . }
+}
+ORDER BY DESC(?population)

@@ -1,0 +1,41 @@
+# 第 3 天：手写的第一份 RDF 数据（只有实例，没有 schema）
+@prefix shop: <https://example.org/shop#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- 客户 ----
+shop:c001 a shop:Customer ;
+    shop:customerId "C001" ;
+    shop:name "林小雨" ;
+    shop:email "lin@example.com" .
+
+shop:c002 a shop:Customer ;
+    shop:customerId "C002" ;
+    shop:name "周明" .
+
+# ---- 商品 ----
+shop:p100 a shop:Product ;
+    shop:productId "P100" ;
+    shop:name "机械键盘" ;
+    shop:price 399.00 .
+
+shop:p200 a shop:Product ;
+    shop:productId "P200" ;
+    shop:name "电子书《图数据库入门》" ;
+    shop:price 59.00 .
+
+# ---- 订单 ----
+shop:o9001 a shop:Order ;
+    shop:orderId "O9001" ;
+    shop:placedBy shop:c001 ;
+    shop:contains shop:p100 , shop:p200 ;
+    shop:status "pending" ;
+    shop:orderDate "2026-11-03T09:30:00"^^xsd:dateTime ;
+    shop:total 458.00 .
+
+shop:o9002 a shop:Order ;
+    shop:orderId "O9002" ;
+    shop:placedBy shop:c002 ;
+    shop:contains shop:p100 ;
+    shop:status "delivered" ;
+    shop:orderDate "2026-11-05T09:30:00"^^xsd:dateTime ;
+    shop:total 399.00 .

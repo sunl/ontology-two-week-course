@@ -1,0 +1,13 @@
+# 所有订单的编号、状态和总金额
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?orderId ?status ?total
+WHERE {
+  ?order a shop:Order ;
+         shop:orderId ?orderId ;
+         shop:status ?status ;
+         shop:total ?total .
+}
+ORDER BY ?orderId

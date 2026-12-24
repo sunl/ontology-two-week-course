@@ -1,0 +1,12 @@
+# 能力问题 8：哪些客户从没下过单？
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?customerName
+WHERE {
+  ?customer a shop:Customer ;
+            shop:customerName ?customerName .
+  FILTER NOT EXISTS { ?order shop:placedBy ?customer }
+}
+ORDER BY ?customerName

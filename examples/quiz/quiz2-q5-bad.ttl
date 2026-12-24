@@ -1,0 +1,7 @@
+# 小测验 2 第 5 题用的坏数据：金额是 0，付款方式不在允许的取值里，没有对应的订单
+@prefix shop: <https://example.org/shop#> .
+
+shop:pay99 a shop:Payment ;
+    shop:paymentId "PAY-99" ;
+    shop:amount 0.00 ;
+    shop:method "cash" .

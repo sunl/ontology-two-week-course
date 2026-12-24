@@ -1,0 +1,29 @@
+# 小测验 2 第 5 题的参考答案：付款金额必须大于 0，付款方式只能是 card 或 wallet，必须对应一个订单
+@prefix shop: <https://example.org/shop#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+shop:PaymentShape a sh:NodeShape ;
+    sh:targetClass shop:Payment ;
+    rdfs:comment "每笔付款对应一个订单，金额大于 0，付款方式是 card 或 wallet。"@zh ;
+    sh:property [
+        sh:path shop:paysFor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class shop:Order ;
+        sh:message "付款必须对应一个订单" ;
+    ] ;
+    sh:property [
+        sh:path shop:amount ;
+        sh:minCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:message "付款金额必须大于 0" ;
+    ] ;
+    sh:property [
+        sh:path shop:method ;
+        sh:minCount 1 ;
+        sh:in ( "card" "wallet" ) ;
+        sh:message "付款方式只能是 card 或 wallet" ;
+    ] .

@@ -1,0 +1,5 @@
+# 第 9 天：明确声明 c001 和 c002 是两个不同的人
+@prefix shop: <https://example.org/shop#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+shop:c001 owl:differentFrom shop:c002 .

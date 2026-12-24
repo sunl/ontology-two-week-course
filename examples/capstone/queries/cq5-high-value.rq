@@ -1,0 +1,11 @@
+# 收尾能力问题 5：哪些订单是大额订单（总金额不低于 1000 元）？按金额从高到低
+PREFIX shop: <https://example.org/shop#>
+SELECT ?orderId ?customerName ?total
+WHERE {
+  ?order a shop:Order ;
+         shop:orderId ?orderId ;
+         shop:total ?total ;
+         shop:placedBy/shop:customerName ?customerName .
+  FILTER (?total >= 1000)
+}
+ORDER BY DESC(?total) ?orderId

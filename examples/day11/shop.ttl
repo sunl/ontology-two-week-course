@@ -1,0 +1,233 @@
+# 第 11 天：小网店本体（OWL 版，v0.3，加了 SKOS 别名）
+@prefix shop: <https://example.org/shop#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/shop> a owl:Ontology ;
+    rdfs:label "小网店本体"@zh ;
+    owl:versionInfo "0.3" .
+
+# ================= 类 =================
+shop:Customer a owl:Class ;
+    rdfs:label "客户"@zh ;
+    rdfs:comment "在小网店注册过账号的人，可以下订单。"@zh .
+
+shop:Order a owl:Class ;
+    rdfs:label "订单"@zh ;
+    rdfs:comment "一位客户一次下单的记录，包含一件或多件商品。"@zh .
+
+shop:Product a owl:Class ;
+    rdfs:label "商品"@zh ;
+    rdfs:comment "网店上架出售的东西，分实体商品和数字商品。"@zh .
+
+shop:PhysicalProduct a owl:Class ;
+    rdfs:subClassOf shop:Product ;
+    rdfs:label "实体商品"@zh ;
+    rdfs:comment "需要打包发货的商品，例如键盘。"@zh .
+
+shop:DigitalProduct a owl:Class ;
+    rdfs:subClassOf shop:Product ;
+    rdfs:label "数字商品"@zh ;
+    rdfs:comment "下单后在线交付、不需要物流的商品，例如电子书。"@zh .
+
+shop:Payment a owl:Class ;
+    rdfs:label "付款"@zh ;
+    rdfs:comment "客户为某个订单支付的一笔钱。"@zh .
+
+shop:Shipment a owl:Class ;
+    rdfs:label "发货"@zh ;
+    rdfs:comment "把某个订单里的实体商品交给承运商的一次发货。"@zh .
+
+shop:ReturnRequest a owl:Class ;
+    rdfs:label "退货申请"@zh ;
+    rdfs:comment "客户要求退回某个订单里的某件商品。"@zh .
+
+shop:ReturnPolicy a owl:Class ;
+    rdfs:label "退货政策"@zh ;
+    rdfs:comment "规定某类商品签收后多少天内可以退货的店铺规则。"@zh .
+
+# ================= 属性：客户 =================
+shop:customerId a owl:DatatypeProperty ;
+    rdfs:domain shop:Customer ; rdfs:range xsd:string ;
+    rdfs:label "客户编号"@zh ;
+    rdfs:comment "客户的唯一编号，例如 C001。"@zh .
+
+shop:customerName a owl:DatatypeProperty ;
+    rdfs:domain shop:Customer ; rdfs:range xsd:string ;
+    rdfs:label "客户姓名"@zh ;
+    rdfs:comment "客户注册时填写的姓名。"@zh .
+
+shop:email a owl:DatatypeProperty ;
+    rdfs:domain shop:Customer ; rdfs:range xsd:string ;
+    rdfs:label "邮箱"@zh ;
+    rdfs:comment "客户的联系邮箱，可以没有。"@zh .
+
+# ================= 属性：商品 =================
+shop:productId a owl:DatatypeProperty ;
+    rdfs:domain shop:Product ; rdfs:range xsd:string ;
+    rdfs:label "商品编号"@zh ;
+    rdfs:comment "商品的唯一编号，例如 P100。"@zh .
+
+shop:productName a owl:DatatypeProperty ;
+    rdfs:domain shop:Product ; rdfs:range xsd:string ;
+    rdfs:label "商品名称"@zh ;
+    rdfs:comment "商品在店铺页面上显示的名称。"@zh .
+
+shop:price a owl:DatatypeProperty ;
+    rdfs:domain shop:Product ; rdfs:range xsd:decimal ;
+    rdfs:label "单价"@zh ;
+    rdfs:comment "商品的当前售价，单位是元。"@zh .
+
+shop:coveredBy a owl:ObjectProperty ;
+    rdfs:domain shop:Product ; rdfs:range shop:ReturnPolicy ;
+    rdfs:label "适用退货政策"@zh ;
+    rdfs:comment "这件商品适用哪一条退货政策。"@zh .
+
+# ================= 属性：订单 =================
+shop:orderId a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:string ;
+    rdfs:label "订单编号"@zh ;
+    rdfs:comment "订单的唯一编号，例如 O9001。"@zh .
+
+shop:placedBy a owl:ObjectProperty ;
+    rdfs:domain shop:Order ; rdfs:range shop:Customer ;
+    rdfs:label "下单客户"@zh ;
+    rdfs:comment "这个订单是哪位客户下的。"@zh .
+
+shop:contains a owl:ObjectProperty ;
+    rdfs:domain shop:Order ; rdfs:range shop:Product ;
+    rdfs:label "包含商品"@zh ;
+    rdfs:comment "订单里有哪些商品。"@zh .
+
+shop:status a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:string ;
+    rdfs:label "订单状态"@zh ;
+    rdfs:comment "订单当前的状态：pending、paid、shipped、delivered 或 cancelled。"@zh .
+
+shop:orderDate a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:dateTime ;
+    rdfs:label "下单日期"@zh ;
+    rdfs:comment "客户提交订单的日期和时间。"@zh .
+
+shop:total a owl:DatatypeProperty ;
+    rdfs:domain shop:Order ; rdfs:range xsd:decimal ;
+    rdfs:label "订单总金额"@zh ;
+    rdfs:comment "订单里所有商品的金额合计，单位是元。"@zh .
+
+# ================= 属性：付款 =================
+shop:paymentId a owl:DatatypeProperty ;
+    rdfs:domain shop:Payment ; rdfs:range xsd:string ;
+    rdfs:label "付款编号"@zh ;
+    rdfs:comment "付款记录的唯一编号。"@zh .
+
+shop:paysFor a owl:ObjectProperty ;
+    rdfs:domain shop:Payment ; rdfs:range shop:Order ;
+    rdfs:label "支付的订单"@zh ;
+    rdfs:comment "这笔付款是为哪个订单付的。"@zh .
+
+shop:amount a owl:DatatypeProperty ;
+    rdfs:domain shop:Payment ; rdfs:range xsd:decimal ;
+    rdfs:label "付款金额"@zh ;
+    rdfs:comment "这笔付款的金额，单位是元。"@zh .
+
+shop:method a owl:DatatypeProperty ;
+    rdfs:domain shop:Payment ; rdfs:range xsd:string ;
+    rdfs:label "付款方式"@zh ;
+    rdfs:comment "付款用的方式：card 或 wallet。"@zh .
+
+# ================= 属性：发货 =================
+shop:shipmentId a owl:DatatypeProperty ;
+    rdfs:domain shop:Shipment ; rdfs:range xsd:string ;
+    rdfs:label "发货编号"@zh ;
+    rdfs:comment "发货记录的唯一编号。"@zh .
+
+shop:ships a owl:ObjectProperty ;
+    rdfs:domain shop:Shipment ; rdfs:range shop:Order ;
+    rdfs:label "发出的订单"@zh ;
+    rdfs:comment "这次发货发的是哪个订单。"@zh .
+
+shop:carrier a owl:DatatypeProperty ;
+    rdfs:domain shop:Shipment ; rdfs:range xsd:string ;
+    rdfs:label "承运商"@zh ;
+    rdfs:comment "负责配送的快递公司名称。"@zh .
+
+# ================= 属性：退货 =================
+shop:returnId a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range xsd:string ;
+    rdfs:label "退货编号"@zh ;
+    rdfs:comment "退货申请的唯一编号。"@zh .
+
+shop:returnsOrder a owl:ObjectProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range shop:Order ;
+    rdfs:label "退货订单"@zh ;
+    rdfs:comment "退货申请针对的是哪个订单。"@zh .
+
+shop:returnedProduct a owl:ObjectProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range shop:Product ;
+    rdfs:label "退回的商品"@zh ;
+    rdfs:comment "客户要退回的是订单里的哪件商品。"@zh .
+
+shop:reason a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnRequest ; rdfs:range xsd:string ;
+    rdfs:label "退货原因"@zh ;
+    rdfs:comment "客户填写的退货理由。"@zh .
+
+shop:policyId a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnPolicy ; rdfs:range xsd:string ;
+    rdfs:label "政策编号"@zh ;
+    rdfs:comment "退货政策的唯一编号。"@zh .
+
+shop:returnWindowDays a owl:DatatypeProperty ;
+    rdfs:domain shop:ReturnPolicy ; rdfs:range xsd:integer ;
+    rdfs:label "退货期限（天）"@zh ;
+    rdfs:comment "签收后多少天内可以退货；0 表示不可退。"@zh .
+
+# ================= 第 8 天新增：OWL 公理 =================
+
+# 等价类：Buyer 和 Customer 是同一个概念的两个名字
+shop:Buyer a owl:Class ;
+    owl:equivalentClass shop:Customer ;
+    rdfs:label "买家"@zh ;
+    rdfs:comment "客服聊天里对客户的另一种叫法，和 Customer 是同一个概念。"@zh .
+
+# 互斥类：一件商品不可能既是实体商品又是数字商品
+shop:PhysicalProduct owl:disjointWith shop:DigitalProduct .
+
+# 函数型属性：一个订单最多只有一位下单客户
+shop:placedBy a owl:FunctionalProperty .
+
+# 限制：每个订单都至少有一位下单客户，而且那个人是 Customer
+shop:Order rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty shop:placedBy ;
+    owl:someValuesFrom shop:Customer
+] .
+
+# 定义类：待处理订单 = 订单 且 状态的值是 "pending"
+shop:PendingOrder a owl:Class ;
+    rdfs:subClassOf shop:Order ;
+    rdfs:label "待处理订单"@zh ;
+    rdfs:comment "状态是 pending 的订单：客户已经提交，店铺还没处理完。"@zh ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            shop:Order
+            [ a owl:Restriction ; owl:onProperty shop:status ; owl:hasValue "pending" ]
+        )
+    ] .
+
+# 大额订单：金额门槛这条规则留到第 10 天用 SHACL 来写
+shop:HighValueOrder a owl:Class ;
+    rdfs:subClassOf shop:Order ;
+    rdfs:label "大额订单"@zh ;
+    rdfs:comment "订单总金额不低于 1000 元的订单，也叫大单。"@zh .
+
+# ================= 第 11 天新增：SKOS 别名 =================
+shop:Customer       skos:altLabel "顾客"@zh , "buyer"@en .
+shop:Order          skos:altLabel "单子"@zh .
+shop:PendingOrder   skos:altLabel "未完成订单"@zh , "open order"@en .
+shop:HighValueOrder skos:altLabel "大单"@zh .
+shop:ReturnRequest  skos:altLabel "退货单"@zh , "RMA"@en .

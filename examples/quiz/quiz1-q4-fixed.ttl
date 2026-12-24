@@ -1,0 +1,9 @@
+# 小测验 1 第 4 题改正后的版本
+@prefix shop: <https://example.org/shop#> .
+
+shop:c9 a shop:Customer ;
+    shop:customerName "王芳" ;
+    shop:email "wang@example.com" .
+
+shop:o9 a shop:Order ;
+    shop:placedBy shop:c9 .

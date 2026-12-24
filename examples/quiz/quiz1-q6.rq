@@ -1,0 +1,9 @@
+# 小测验 1 第 6 题
+PREFIX shop: <https://example.org/shop#>
+SELECT ?name ?total
+WHERE {
+  ?o shop:placedBy ?c ;
+     shop:total ?total .
+  ?c shop:customerName ?name .
+  FILTER (?total > 100)
+}

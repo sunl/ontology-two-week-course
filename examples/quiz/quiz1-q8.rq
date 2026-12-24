@@ -1,0 +1,9 @@
+# 小测验 1 第 8 题的参考答案：每位客户下了几个订单，没下过单的客户也要列出来（记 0）
+PREFIX shop: <https://example.org/shop#>
+SELECT ?name (COUNT(?o) AS ?orders)
+WHERE {
+  ?c shop:customerName ?name .
+  OPTIONAL { ?o shop:placedBy ?c }
+}
+GROUP BY ?c ?name
+ORDER BY ?name

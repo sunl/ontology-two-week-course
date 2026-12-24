@@ -1,0 +1,15 @@
+# 第 10 天：故意写错的数据，用来练习校验
+@prefix shop: <https://example.org/shop#> .
+
+# 没有下单客户，状态不在允许的取值里，总金额是负数
+shop:o9900 a shop:Order ;
+    shop:orderId "O9900" ;
+    shop:status "unknown" ;
+    shop:total -5.00 .
+
+# 想退一本电子书
+shop:r9900 a shop:ReturnRequest ;
+    shop:returnId "R-9900" ;
+    shop:returnsOrder shop:o9001 ;
+    shop:returnedProduct shop:p200 ;
+    shop:reason "不想要了" .

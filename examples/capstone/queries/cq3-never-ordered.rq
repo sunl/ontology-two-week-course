@@ -1,0 +1,9 @@
+# 收尾能力问题 3：哪些客户从没下过单？
+PREFIX shop: <https://example.org/shop#>
+SELECT ?customerName
+WHERE {
+  ?customer a shop:Customer ;
+            shop:customerName ?customerName .
+  FILTER NOT EXISTS { ?order shop:placedBy ?customer }
+}
+ORDER BY ?customerName

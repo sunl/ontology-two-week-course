@@ -1,0 +1,15 @@
+# 第 9 天：开放世界假设的两个小实验
+@prefix shop: <https://example.org/shop#> .
+
+# 实验 1：这个订单没写下单客户
+shop:o9100 a shop:Order ;
+    shop:orderId "O9100" ;
+    shop:status "pending" ;
+    shop:total 10.00 .
+
+# 实验 2：这个订单写了两位下单客户
+shop:o9101 a shop:Order ;
+    shop:orderId "O9101" ;
+    shop:placedBy shop:c001 , shop:c002 ;
+    shop:status "paid" ;
+    shop:total 20.00 .

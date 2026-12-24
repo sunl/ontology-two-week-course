@@ -1,0 +1,11 @@
+# 不靠推理机查出全部商品：a/rdfs:subClassOf* 把子类的实例也算进来
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?productName
+WHERE {
+  ?product a/rdfs:subClassOf* shop:Product ;
+           shop:productName ?productName .
+}
+ORDER BY ?productName

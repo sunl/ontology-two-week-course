@@ -1,0 +1,10 @@
+# Wikidata 练习 4（选做）：国家和它的官方网站；没有登记网站的国家也要列出来
+# wdt:P856 = official website（官方网站）
+SELECT ?countryLabel ?website
+WHERE {
+  ?country wdt:P31 wd:Q6256 .
+  OPTIONAL { ?country wdt:P856 ?website }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "zh,en" . }
+}
+ORDER BY ?countryLabel
+LIMIT 20

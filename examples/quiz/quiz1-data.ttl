@@ -1,0 +1,16 @@
+# 小测验 1 用的数据（第 3、6、7 题）
+@prefix shop: <https://example.org/shop#> .
+
+shop:o1 a shop:Order ;
+    shop:placedBy shop:c1 ;
+    shop:contains shop:p1 , shop:p2 , shop:p3 ;
+    shop:total 120.50 .
+
+shop:o2 a shop:Order ;
+    shop:placedBy shop:c2 ;
+    shop:total 80.00 .
+
+shop:c1 shop:customerName "Ann" .
+shop:c2 shop:customerName "Bob" ;
+    shop:email "bob@example.com" .
+shop:c3 shop:customerName "Cy" .

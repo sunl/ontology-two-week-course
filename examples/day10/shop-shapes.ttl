@@ -1,0 +1,49 @@
+# 第 10 天：小网店的 SHACL 规则
+@prefix shop: <https://example.org/shop#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+shop:OrderShape a sh:NodeShape ;
+    sh:targetClass shop:Order ;
+    rdfs:comment "订单必须有且只有一位下单客户；状态只能取五个值；总金额不能为负。"@zh ;
+    sh:property [
+        sh:path shop:placedBy ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class shop:Customer ;
+        sh:message "订单必须有且只有一位下单客户" ;
+    ] ;
+    sh:property [
+        sh:path shop:status ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "pending" "paid" "shipped" "delivered" "cancelled" ) ;
+        sh:message "订单状态只能是 pending、paid、shipped、delivered、cancelled 之一" ;
+    ] ;
+    sh:property [
+        sh:path shop:total ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0 ;
+        sh:message "订单总金额必须是不小于 0 的小数" ;
+    ] .
+
+shop:ReturnRequestShape a sh:NodeShape ;
+    sh:targetClass shop:ReturnRequest ;
+    rdfs:comment "只有实体商品可以退货，每个退货申请只退一件商品。"@zh ;
+    sh:property [
+        sh:path shop:returnedProduct ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class shop:PhysicalProduct ;
+        sh:message "只有实体商品可以退货" ;
+    ] .
+
+shop:HighValueOrderShape a sh:NodeShape ;
+    sh:targetClass shop:HighValueOrder ;
+    rdfs:comment "大额订单的总金额不低于 1000 元。"@zh ;
+    sh:property [
+        sh:path shop:total ;
+        sh:minInclusive 1000 ;
+        sh:message "大额订单的总金额不能低于 1000 元" ;
+    ] .

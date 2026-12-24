@@ -1,0 +1,8 @@
+# Wikidata 练习 5（选做）：编程语言这个类的直接子类
+# wdt:P279 = subclass of（是……的子类），wd:Q9143 = programming language（编程语言）
+SELECT ?kind ?kindLabel
+WHERE {
+  ?kind wdt:P279 wd:Q9143 .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "zh,en" . }
+}
+LIMIT 15

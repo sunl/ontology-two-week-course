@@ -1,0 +1,8 @@
+# 收尾能力问题 1：有多少订单还在待处理？一共值多少钱？
+PREFIX shop: <https://example.org/shop#>
+SELECT (COUNT(?order) AS ?pendingOrders) (SUM(?total) AS ?pendingTotal)
+WHERE {
+  ?order a shop:Order ;
+         shop:status "pending" ;
+         shop:total ?total .
+}

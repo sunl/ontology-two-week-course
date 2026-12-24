@@ -1,0 +1,10 @@
+# Wikidata 练习 2：国家和它的首都（两个三元组模式共用 ?country，相当于一次 join）
+# wd:Q6256 = country（国家），wdt:P36 = capital（首都）
+SELECT ?countryLabel ?capitalLabel
+WHERE {
+  ?country wdt:P31 wd:Q6256 ;
+           wdt:P36 ?capital .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "zh,en" . }
+}
+ORDER BY ?countryLabel
+LIMIT 10

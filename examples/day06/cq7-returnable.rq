@@ -1,0 +1,14 @@
+# 能力问题 7：订单 O9001 里的每件商品，退货期限是几天？
+# 属性路径 shop:contains/shop:coveredBy 一次跨两跳：订单 -> 商品 -> 退货政策
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?productName ?days
+WHERE {
+  ?order shop:orderId "O9001" ;
+         shop:contains ?product .
+  ?product shop:productName ?productName ;
+           shop:coveredBy/shop:returnWindowDays ?days .
+}
+ORDER BY ?productName

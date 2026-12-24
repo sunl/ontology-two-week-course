@@ -1,0 +1,10 @@
+# 收尾能力问题 4：订单 O9001 里的每件商品，退货期限是几天？
+PREFIX shop: <https://example.org/shop#>
+SELECT ?productName ?days
+WHERE {
+  ?order shop:orderId "O9001" ;
+         shop:contains ?product .
+  ?product shop:productName ?productName ;
+           shop:coveredBy/shop:returnWindowDays ?days .
+}
+ORDER BY ?productName

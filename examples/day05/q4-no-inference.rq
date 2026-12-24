@@ -1,0 +1,10 @@
+# 陷阱：直接查"类型是 Product 的东西"，结果是 0 行
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?product ?name
+WHERE {
+  ?product a shop:Product ;
+           shop:productName ?name .
+}

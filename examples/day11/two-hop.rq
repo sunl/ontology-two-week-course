@@ -1,0 +1,12 @@
+# 跨两跳：退货申请 -> 订单 -> 客户。谁申请过退货，退的是什么？
+PREFIX shop: <https://example.org/shop#>
+SELECT ?customerName ?productName ?reason
+WHERE {
+  ?ret a shop:ReturnRequest ;
+       shop:returnsOrder/shop:placedBy ?customer ;
+       shop:returnedProduct ?product ;
+       shop:reason ?reason .
+  ?customer shop:customerName ?customerName .
+  ?product  shop:productName ?productName .
+}
+ORDER BY ?customerName

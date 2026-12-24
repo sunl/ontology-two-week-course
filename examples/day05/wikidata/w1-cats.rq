@@ -1,0 +1,8 @@
+# Wikidata 练习 1：列出 5 只"家猫"的实例
+# wdt:P31 = instance of（是……的实例），wd:Q146 = house cat（家猫）
+SELECT ?item ?itemLabel
+WHERE {
+  ?item wdt:P31 wd:Q146 .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "zh,en" . }
+}
+LIMIT 5

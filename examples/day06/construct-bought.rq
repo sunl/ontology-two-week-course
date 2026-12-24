@@ -1,0 +1,10 @@
+# CONSTRUCT：从"订单-客户"和"订单-商品"造出新的直接关系"客户买过商品"
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+CONSTRUCT { ?customer shop:bought ?product }
+WHERE {
+  ?order shop:placedBy ?customer ;
+         shop:contains ?product .
+}

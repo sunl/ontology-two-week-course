@@ -1,0 +1,11 @@
+# 跨两跳加聚合：每家承运商配送的订单一共值多少钱？（发货 -> 订单 -> 金额）
+PREFIX shop: <https://example.org/shop#>
+SELECT ?carrier (COUNT(?order) AS ?orders) (SUM(?total) AS ?value)
+WHERE {
+  ?shipment a shop:Shipment ;
+            shop:carrier ?carrier ;
+            shop:ships ?order .
+  ?order shop:total ?total .
+}
+GROUP BY ?carrier
+ORDER BY DESC(?value)

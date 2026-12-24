@@ -1,0 +1,6 @@
+# 每个类有多少个实例
+PREFIX shop: <https://example.org/shop#>
+SELECT ?class (COUNT(DISTINCT ?x) AS ?n)
+WHERE { ?x a ?class . FILTER(STRSTARTS(STR(?class), STR(shop:))) }
+GROUP BY ?class
+ORDER BY ?class

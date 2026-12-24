@@ -1,0 +1,12 @@
+# 所有客户的姓名；有邮箱的带上邮箱，没有的留空
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?customerName ?email
+WHERE {
+  ?customer a shop:Customer ;
+            shop:customerName ?customerName .
+  OPTIONAL { ?customer shop:email ?email }
+}
+ORDER BY ?customerName

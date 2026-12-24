@@ -1,0 +1,8 @@
+# 小测验 1 第 7 题，查询 B
+PREFIX shop: <https://example.org/shop#>
+SELECT ?name ?email
+WHERE {
+  ?c shop:customerName ?name .
+  OPTIONAL { ?c shop:email ?email }
+}
+ORDER BY ?name

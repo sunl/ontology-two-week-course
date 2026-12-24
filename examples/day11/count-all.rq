@@ -1,0 +1,4 @@
+# 一共有多少个实例（类型在 shop: 命名空间下的不同主语）
+PREFIX shop: <https://example.org/shop#>
+SELECT (COUNT(DISTINCT ?x) AS ?instances)
+WHERE { ?x a ?class . FILTER(STRSTARTS(STR(?class), STR(shop:))) }

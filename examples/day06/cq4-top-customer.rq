@@ -1,0 +1,14 @@
+# 能力问题 4：哪位客户下单最多？
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?customerName (COUNT(?order) AS ?orders)
+WHERE {
+  ?order a shop:Order ;
+         shop:placedBy ?customer .
+  ?customer shop:customerName ?customerName .
+}
+GROUP BY ?customer ?customerName
+ORDER BY DESC(?orders)
+LIMIT 1

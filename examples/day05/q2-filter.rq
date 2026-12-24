@@ -1,0 +1,15 @@
+# 总金额超过 400 元的订单，以及下单客户的姓名
+PREFIX shop: <https://example.org/shop#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?orderId ?total ?customerName
+WHERE {
+  ?order a shop:Order ;
+         shop:orderId ?orderId ;
+         shop:total ?total ;
+         shop:placedBy ?customer .
+  ?customer shop:customerName ?customerName .
+  FILTER (?total > 400)
+}
+ORDER BY DESC(?total)
